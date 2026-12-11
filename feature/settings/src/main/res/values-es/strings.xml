@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_back">Atrás</string>
+    <string name="settings_scan">Escaneo</string>
+    <string name="settings_ports">Puertos a revisar</string>
+    <string name="settings_ports_quick">Rápido (~100)</string>
+    <string name="settings_ports_standard">Estándar (~1100)</string>
+    <string name="settings_speed">Velocidad</string>
+    <string name="settings_speed_stealth">Suave</string>
+    <string name="settings_speed_normal">Normal</string>
+    <string name="settings_speed_fast">Rápida</string>
+    <string name="settings_speed_stealth_hint">Más lento y más ligero para la red. Recomendado si tienes dispositivos domóticos delicados.</string>
+    <string name="settings_speed_normal_hint">Equilibrio entre velocidad y carga de la red.</string>
+    <string name="settings_speed_fast_hint">Más rápido, con más conexiones a la vez. Algunos dispositivos pueden no llegar a responder.</string>
+    <string name="settings_snmp">Comprobación SNMP «public»</string>
+    <string name="settings_snmp_hint">Pregunta a cada dispositivo, solo en lectura, si responde a SNMP con la contraseña de fábrica. Algunos sistemas de vigilancia de red pueden marcarlo.</string>
+    <string name="settings_nvd">Clave de la API de NVD</string>
+    <string name="settings_nvd_missing">Sin configurar: las consultas de vulnerabilidades se limitan a 5 cada 30 segundos.</string>
+    <string name="settings_nvd_configured">Configurada: hasta 50 consultas cada 30 segundos.</string>
+    <string name="settings_nvd_edit">Cambiar</string>
+    <string name="settings_nvd_body">Opcional. Pide una clave gratuita en nvd.nist.gov/developers/request-an-api-key. Se guarda cifrada en este teléfono y solo se envía a NVD. Déjala vacía para borrarla.</string>
+    <string name="settings_nvd_label">Clave de la API</string>
+    <string name="settings_data">Datos en este teléfono</string>
+    <string name="settings_data_hint">El historial, el inventario de dispositivos, los riesgos aceptados y la caché de vulnerabilidades se guardan cifrados solo en este teléfono.</string>
+    <string name="settings_data_clear">Borrar todos los datos</string>
+    <string name="settings_data_confirm">Se borrarán el historial, el inventario, los riesgos aceptados y la caché de vulnerabilidades. No se puede deshacer.</string>
+    <string name="settings_data_confirm_yes">Borrar</string>
+    <string name="settings_save">Guardar</string>
+    <string name="settings_cancel">Cancelar</string>
+    <string name="settings_checks">Comprobaciones de configuración</string>
+    <string name="settings_checks_hint">Tras identificar los servicios, lee sin contraseña lo que exponen routers, cámaras, Shelly, ESPHome y Cast (puertos abiertos por UPnP, autenticación, cifrado) para avisar de configuraciones inseguras. Nunca prueba contraseñas ni envía órdenes.</string>
+</resources>

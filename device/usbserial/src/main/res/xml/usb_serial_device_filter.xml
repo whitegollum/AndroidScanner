@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPEC-002 D-B06: placas Bruce ESP32-S3/C3 con USB-CDC nativo (Espressif 303A:1001). Valores en decimal. -->
+<resources>
+    <usb-device vendor-id="12346" product-id="4097" />
+</resources>

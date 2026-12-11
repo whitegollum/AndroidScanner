@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Escudo con ondas Wi-Fi. Lienzo de 108dp; el contenido queda dentro de la zona segura de 66dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Escudo -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,26 L76,34 L76,52 C76,66 66,77 54,82 C42,77 32,66 32,52 L32,34 Z" />
+    <!-- Ondas Wi-Fi recortadas sobre el escudo -->
+    <path
+        android:fillColor="#00465F"
+        android:pathData="M54,68 m-3.5,0 a3.5,3.5 0,1 1,7 0 a3.5,3.5 0,1 1,-7 0" />
+    <path
+        android:strokeColor="#00465F"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M46.5,60 C50.5,56 57.5,56 61.5,60" />
+    <path
+        android:strokeColor="#00465F"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M40.5,53.5 C48,46.5 60,46.5 67.5,53.5" />
+    <path
+        android:strokeColor="#00465F"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M35.5,47 C45,37.5 63,37.5 72.5,47" />
+</vector>

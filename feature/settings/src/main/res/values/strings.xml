@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_back">Back</string>
+    <string name="settings_scan">Scan</string>
+    <string name="settings_ports">Ports to check</string>
+    <string name="settings_ports_quick">Quick (~100)</string>
+    <string name="settings_ports_standard">Standard (~1100)</string>
+    <string name="settings_speed">Speed</string>
+    <string name="settings_speed_stealth">Gentle</string>
+    <string name="settings_speed_normal">Normal</string>
+    <string name="settings_speed_fast">Fast</string>
+    <string name="settings_speed_stealth_hint">Slower and lighter on the network. Recommended if you have delicate smart home devices.</string>
+    <string name="settings_speed_normal_hint">Balance between speed and network load.</string>
+    <string name="settings_speed_fast_hint">Faster, with more simultaneous connections. Some devices may miss responses.</string>
+    <string name="settings_snmp">SNMP \"public\" check</string>
+    <string name="settings_snmp_hint">Asks each device, read-only, whether it answers SNMP with the factory default password. Some network monitoring systems may flag it.</string>
+    <string name="settings_nvd">NVD API key</string>
+    <string name="settings_nvd_missing">Not set: vulnerability lookups are limited to 5 every 30 seconds.</string>
+    <string name="settings_nvd_configured">Configured: up to 50 lookups every 30 seconds.</string>
+    <string name="settings_nvd_edit">Change</string>
+    <string name="settings_nvd_body">Optional. Request a free key at nvd.nist.gov/developers/request-an-api-key. It is stored encrypted on this phone and only sent to NVD. Leave it empty to remove it.</string>
+    <string name="settings_nvd_label">API key</string>
+    <string name="settings_data">Data on this phone</string>
+    <string name="settings_data_hint">Scan history, device inventory, accepted risks and cached vulnerability data are stored encrypted on this phone only.</string>
+    <string name="settings_data_clear">Delete all data</string>
+    <string name="settings_data_confirm">This deletes the history, the inventory, the accepted risks and the vulnerability cache. It cannot be undone.</string>
+    <string name="settings_data_confirm_yes">Delete</string>
+    <string name="settings_save">Save</string>
+    <string name="settings_cancel">Cancel</string>
+    <string name="settings_checks">Configuration checks</string>
+    <string name="settings_checks_hint">After identifying services, reads without a password what routers, cameras, Shelly, ESPHome and Cast devices expose (UPnP port forwarding, authentication, encryption) to report misconfigurations. Never tries passwords or sends commands.</string>
+</resources>

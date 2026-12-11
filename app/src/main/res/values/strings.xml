@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="app_name" translatable="false">WGnetAudit</string>
+    <string name="about_title">About</string>
+    <string name="about_back">Back</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_description">Security audit of your home Wi-Fi network: devices, open ports, services and known vulnerabilities.</string>
+    <string name="about_legal_title">Legal notice</string>
+    <string name="about_legal_body">Only audit networks that you own or are authorised to audit. Scanning other people\'s networks without permission may be illegal.</string>
+    <string name="about_privacy_title">Privacy</string>
+    <string name="about_privacy_body">Everything is stored encrypted on this device. No analytics, no advertising. External vulnerability databases only receive product names and versions, never data about your network.</string>
+    <string name="about_license_title">License</string>
+    <string name="about_license_body">WGnetAudit is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3 or (at your option) any later version. It comes with ABSOLUTELY NO WARRANTY.</string>
+    <string name="scan_notification_channel">Scans in progress</string>
+    <string name="scan_notification_title">Scanning your network</string>
+    <plurals name="scan_notification_text">
+        <item quantity="one">%d device found so far</item>
+        <item quantity="other">%d devices found so far</item>
+    </plurals>
+    <string name="scan_notification_cancel">Cancel</string>
+</resources>

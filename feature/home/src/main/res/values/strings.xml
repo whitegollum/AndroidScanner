@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="home_title">My network</string>
+    <string name="home_about">About</string>
+    <string name="home_audit_button">Audit my network</string>
+    <string name="home_view_running_scan">View scan in progress</string>
+    <plurals name="home_view_last_scan">
+        <item quantity="one">View last scan (%d device)</item>
+        <item quantity="other">View last scan (%d devices)</item>
+    </plurals>
+
+    <string name="auth_title">Is this your network?</string>
+    <string name="auth_body_named">Confirm that \"%1$s\" is your network or that its owner has expressly authorised you to audit it. Scanning other people\'s networks without permission may be illegal.</string>
+    <string name="auth_body_unnamed">Confirm that this is your network or that its owner has expressly authorised you to audit it. Scanning other people\'s networks without permission may be illegal.</string>
+    <string name="auth_cannot_remember">Android is hiding the network name, so we will ask you again next time. Allow location to remember this network.</string>
+    <string name="auth_confirm">It\'s mine / I have permission</string>
+    <string name="auth_cancel">Cancel</string>
+
+    <string name="section_wifi">Wi-Fi</string>
+    <string name="section_lan">Local network</string>
+
+    <string name="label_ssid">Network name (SSID)</string>
+    <string name="label_bssid">Access point (BSSID)</string>
+    <string name="label_security">Security</string>
+    <string name="label_band">Band</string>
+    <string name="label_standard">Standard</string>
+    <string name="label_signal">Signal</string>
+    <string name="label_link_speed">Link speed</string>
+    <string name="label_interface">Interface</string>
+    <string name="label_ip">My IP address</string>
+    <string name="label_subnet">Subnet</string>
+    <string name="label_hosts">Possible devices</string>
+    <string name="label_gateway">Router (gateway)</string>
+    <string name="label_dns">DNS servers</string>
+    <string name="label_ipv6">IPv6</string>
+
+    <string name="value_unknown">Unknown</string>
+    <string name="value_frequency">%1$s · %2$d MHz</string>
+    <string name="value_dbm">%1$d dBm</string>
+    <string name="value_mbps">%1$d Mbps</string>
+    <string name="band_2_4">2.4 GHz</string>
+    <string name="band_5">5 GHz</string>
+    <string name="band_6">6 GHz</string>
+    <string name="band_60">60 GHz</string>
+    <string name="security_open">Open (no encryption)</string>
+    <string name="security_other">Other</string>
+
+    <string name="location_permission_title">Network name hidden</string>
+    <string name="location_permission_body">Android only shows the Wi-Fi name and access point to apps with location permission. WGnetAudit does not use your location for anything else.</string>
+    <string name="location_permission_action">Allow</string>
+    <string name="location_disabled_title">Location is turned off</string>
+    <string name="location_disabled_body">Android hides the Wi-Fi name while location is off.</string>
+    <string name="location_disabled_action">Open settings</string>
+
+    <string name="block_no_connection_title">No connection</string>
+    <string name="block_no_connection_body">Connect to the Wi-Fi network you want to audit.</string>
+    <string name="block_not_wifi_title">You are not on Wi-Fi</string>
+    <string name="block_not_wifi_body">WGnetAudit only audits Wi-Fi networks. Connect to your home Wi-Fi.</string>
+    <string name="block_vpn_title">VPN active</string>
+    <string name="block_vpn_body">Traffic goes through a VPN, so the local network cannot be scanned. Disconnect the VPN to audit your Wi-Fi.</string>
+    <string name="block_no_ipv4_title">No IPv4 address</string>
+    <string name="block_no_ipv4_body">This Wi-Fi did not give your phone an IPv4 address yet.</string>
+    <string name="block_public_title">Not a private network</string>
+    <string name="block_public_body">This network uses public addresses. To avoid scanning third parties, WGnetAudit only audits private home networks.</string>
+
+    <string name="warn_large_subnet_title">Very large network</string>
+    <plurals name="warn_large_subnet_body">
+        <item quantity="one">The subnet %1$s has %2$d possible addresses. A full scan could take a long time; you will be able to limit the range.</item>
+        <item quantity="other">The subnet %1$s has %2$d possible addresses. A full scan could take a long time; you will be able to limit the range.</item>
+    </plurals>
+    <string name="warn_metered_title">Metered network</string>
+    <string name="warn_metered_body">This Wi-Fi is marked as metered. Vulnerability database lookups will count against your data allowance.</string>
+    <string name="options_ports_quick">Quick (~100)</string>
+    <string name="options_ports_standard">Standard (~1100)</string>
+    <string name="options_speed_stealth">Gentle</string>
+    <string name="options_speed_normal">Normal</string>
+    <string name="options_speed_fast">Fast</string>
+    <string name="nearby_title">Allow nearby Wi-Fi networks</string>
+    <string name="nearby_body">To check WPS and look for fake networks with your Wi-Fi name, Android requires the \"Nearby devices\" permission. It is not used to locate you.</string>
+    <string name="home_history">History, devices and reports</string>
+    <string name="resume_title">The last scan was interrupted</string>
+    <string name="resume_body">Android closed the app before the scan finished. You can continue from the last completed phase.</string>
+    <string name="resume_action">Resume</string>
+    <string name="resume_discard">Discard</string>
+    <string name="options_snmp_on">SNMP on</string>
+    <string name="options_snmp_off">SNMP off</string>
+    <string name="options_change">Change</string>
+    <string name="home_settings">Settings</string>
+    <string name="home_bruce">Bruce device (USB)</string>
+
+    <string name="segments_title">Segments to scan</string>
+    <string name="segments_back">Back</string>
+    <string name="segments_unavailable">This network is not large enough to choose segments, or there is no Wi-Fi connection.</string>
+    <string name="segments_intro">Your network %1$s is divided into segments of 256 addresses (/24). Segment count: %2$d. Drag both ends of the slider to choose a continuous stretch (maximum: %3$d).</string>
+    <string name="segments_self">Your phone is in segment %1$s.</string>
+    <string name="segments_range">Selected range from %1$s to %2$s</string>
+    <string name="segments_from">From</string>
+    <string name="segments_to">To</string>
+    <string name="segments_minus">Move %1$s down</string>
+    <string name="segments_plus">Move %1$s up</string>
+    <string name="segments_summary">Segments selected: %1$d · Addresses: %2$d</string>
+    <string name="segments_self_excluded">Your phone\'s segment is not included: its own information will not appear in the results.</string>
+    <string name="segments_slow">Scanning many segments takes longer: count on several minutes per segment with the full port list.</string>
+    <string name="segments_only_mine">Only my segment</string>
+    <string name="segments_save">Save</string>
+    <string name="segments_choose">Choose segments</string>
+    <string name="segments_default">Only the segment where your phone is will be scanned.</string>
+    <string name="segments_selected">The scan will cover %1$s (segments: %2$d).</string>
+    <string name="wifi_title">Nearby Wi-Fi networks</string>
+    <string name="wifi_scan_button">Scan nearby networks</string>
+    <string name="wifi_refresh">Scan again</string>
+    <string name="wifi_permission_title">Permission needed to see nearby networks</string>
+    <string name="wifi_permission_body">Android only shares the Wi-Fi scan with apps that have the “Nearby Wi-Fi devices” permission (or precise location on Android 12 and earlier). It is not used to locate you.</string>
+    <string name="wifi_throttled_title">Android did not run a new scan</string>
+    <string name="wifi_throttled_body">Android allows 4 Wi-Fi scans every 2 minutes. These are the latest results it has; try again in a moment.</string>
+    <string name="wifi_unavailable">Android did not return any Wi-Fi scan results. Check that Wi-Fi is on, location is enabled and the permission is granted.</string>
+    <string name="wifi_empty">No networks in range.</string>
+    <string name="wifi_legend_open">Open or WEP (not secure)</string>
+    <string name="wifi_legend_saved">Saved on this phone or connected</string>
+    <string name="wifi_tag_connected">Connected</string>
+    <string name="wifi_tag_saved">Saved</string>
+    <string name="wifi_tag_open">Open</string>
+    <string name="wifi_tag_wep">WEP (broken)</string>
+    <string name="wifi_hidden">Hidden network (%1$s)</string>
+    <string name="wifi_connect">Connect</string>
+    <string name="wifi_cancel">Cancel</string>
+    <string name="wifi_password">Password</string>
+    <string name="wifi_password_body">The password goes straight to Android, which asks you to confirm before saving the network. WGnetAudit does not keep it.</string>
+    <string name="wifi_open_warning_title">Open network</string>
+    <string name="wifi_open_warning_body">%1$s has no encryption: anyone nearby can see your traffic that is not protected by HTTPS or a VPN.</string>
+    <string name="wifi_saved">Network saved. Android will connect when it chooses; you can also connect from the Wi-Fi panel.</string>
+    <string name="wifi_not_saved">The network was not saved.</string>
+    <string name="wifi_open_panel">Wi-Fi panel</string>
+    <string name="wifi_saved_limitation">Since Android 10, apps cannot read the networks saved on the phone. Only the connected network and the ones you save from here are marked as saved.</string>
+    <string name="wifi_security_open">Open</string>
+    <plurals name="wifi_access_points">
+        <item quantity="one">%d access point</item>
+        <item quantity="other">%d access points</item>
+    </plurals>
+    <string name="wifi_tab_networks">Networks</string>
+    <string name="wifi_tab_channels">Channels</string>
+    <string name="channels_band_24">2.4 GHz</string>
+    <string name="channels_band_5">5 GHz</string>
+    <string name="channels_empty">No scan results yet. Tap Refresh to see how busy each channel is.</string>
+    <string name="channels_keep">Your network is on channel %1$d: it is already a good choice.</string>
+    <string name="channels_change">Your network is on channel %1$d; channel %2$d is less busy. You can change it in the router settings.</string>
+    <string name="channels_recommended">Least busy channel: %1$d.</string>
+    <string name="channels_tag_current">yours</string>
+    <string name="channels_tag_recommended">best</string>
+    <string name="channels_bar_description">Channel %1$d, %2$s</string>
+    <string name="channels_note">Guidance only: occupancy is estimated from the signal of nearby networks, not from real traffic. In 2.4 GHz only 1, 6 and 11 are recommended because they do not overlap; in 5 GHz, channels that do not need radar detection (DFS). Your own network does not count.</string>
+    <plurals name="channels_networks">
+        <item quantity="one">%1$d network</item>
+        <item quantity="other">%1$d networks</item>
+    </plurals>
+</resources>

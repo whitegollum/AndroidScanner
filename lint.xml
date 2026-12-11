@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<lint>
+    <!--
+      D-17: el identificador de servicios lee banners HTTPS de dispositivos de la LAN con certificados
+      autofirmados sin validarlos (InsecureTls). Nunca envía credenciales ni datos del usuario por esas
+      conexiones; el certificado se analiza aparte. La excepción se limita a ese módulo.
+    -->
+    <issue id="TrustAllX509TrustManager">
+        <ignore regexp="fingerprint\.jar" />
+        <ignore path="**/scan/fingerprint/**" />
+    </issue>
+    <!-- Falso positivo: "SMBv1" es el nombre del protocolo, no una errata. -->
+    <issue id="Typos" severity="ignore" />
+</lint>

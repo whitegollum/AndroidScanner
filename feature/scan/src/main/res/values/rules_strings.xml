@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Finding texts (SPEC-001 FR-RISK-02). Arguments as in intel/rules/RuleEngine.kt. -->
+<resources>
+    <string name="rule_wifi_open_title">The Wi-Fi \"%1$s\" has no password</string>
+    <string name="rule_wifi_open_what">Your Wi-Fi is open: anyone nearby can join without a password and all traffic travels unencrypted over the air.</string>
+    <string name="rule_wifi_open_impact">A neighbour or someone in the street can use your connection, see your devices and attack them directly, or snoop on unencrypted traffic.</string>
+    <string name="rule_wifi_open_fix">In the router settings, enable WPA2-Personal (AES) or, better, WPA3-Personal with a long, unique password.</string>
+
+    <string name="rule_wifi_wep_title">The Wi-Fi \"%1$s\" uses WEP</string>
+    <string name="rule_wifi_wep_what">WEP is a 1999 encryption that can be broken in minutes with free tools.</string>
+    <string name="rule_wifi_wep_impact">Anyone with a laptop can recover your password, join your network and read the traffic.</string>
+    <string name="rule_wifi_wep_fix">Switch the router to WPA2-Personal (AES) or WPA3-Personal. If an old device only supports WEP, replace it or put it on a separate network.</string>
+
+    <string name="rule_wifi_tkip_title">The Wi-Fi \"%1$s\" uses WPA or TKIP (obsolete)</string>
+    <string name="rule_wifi_tkip_what">Your network accepts WPA (the first version) or TKIP encryption, both retired years ago because of known flaws.</string>
+    <string name="rule_wifi_tkip_impact">It makes attacks to decrypt or inject traffic easier and forces every device into a weaker mode.</string>
+    <string name="rule_wifi_tkip_fix">In the router, choose \"WPA2-Personal\" with \"AES/CCMP\" only (no TKIP), or WPA3 if your devices support it.</string>
+
+    <string name="rule_wifi_wps_title">WPS is enabled on \"%1$s\"</string>
+    <string name="rule_wifi_wps_what">WPS lets devices join with an 8-digit PIN or a button. Many routers have flaws that allow guessing the PIN.</string>
+    <string name="rule_wifi_wps_impact">An attacker nearby can recover your Wi-Fi password in a few hours even if it is long and strong.</string>
+    <string name="rule_wifi_wps_fix">Disable WPS in the router settings (it may appear as \"WPS\", \"Wi-Fi Protected Setup\" or \"PIN\").</string>
+
+    <string name="rule_wifi_transition_title">\"%1$s\" is in WPA2/WPA3 mixed mode</string>
+    <string name="rule_wifi_transition_what">The router accepts both WPA2 and WPA3 so that older devices keep working.</string>
+    <string name="rule_wifi_transition_impact">An attacker can force devices down to WPA2, which is more exposed to dictionary attacks against the password.</string>
+    <string name="rule_wifi_transition_fix">If all your devices support WPA3, set \"WPA3 only\". Otherwise keep mixed mode with a long password (more than 12 characters).</string>
+
+    <string name="rule_wifi_twin_title">%2$s network(s) named \"%1$s\" with weaker security</string>
+    <string name="rule_wifi_twin_what">There is another network nearby with the same name as yours but weaker security, broadcast by a different access point.</string>
+    <string name="rule_wifi_twin_impact">It may be a misconfigured repeater of yours, or a fake \"evil twin\" created to lure your devices and spy on their traffic.</string>
+    <string name="rule_wifi_twin_fix">Check whether you have repeaters or access points with that name and give them the same security. If they are not yours, distrust that network and do not join it.</string>
+
+    <string name="rule_router_http_admin_title">The router web page is not encrypted (port %1$s)</string>
+    <string name="rule_router_http_admin_what">The router administration panel opens over plain HTTP.</string>
+    <string name="rule_router_http_admin_impact">If someone gets onto your Wi-Fi or a device is infected, they could capture the router password when you log in.</string>
+    <string name="rule_router_http_admin_fix">If the router allows it, enable HTTPS for administration and disable HTTP. Change the admin password to a long, unique one.</string>
+
+    <string name="rule_upnp_igd_title">UPnP is enabled on the router</string>
+    <string name="rule_upnp_igd_what">UPnP lets any device on your network open router ports to the Internet without asking.</string>
+    <string name="rule_upnp_igd_impact">An infected or badly programmed device (cameras, consoles, IoT) can end up exposed to the Internet without you knowing.</string>
+    <string name="rule_upnp_igd_fix">Disable UPnP on the router unless you need it (some consoles use it). If you keep it, check from time to time which ports it has opened.</string>
+
+    <string name="rule_dns_unknown_title">Your network uses an unusual DNS: %1$s</string>
+    <string name="rule_dns_unknown_what">The router gives your devices a DNS server that is neither the router itself nor a well-known public resolver.</string>
+    <string name="rule_dns_unknown_impact">It may be your ISP\'s DNS (normal) or a malicious change to send you to fake websites.</string>
+    <string name="rule_dns_unknown_fix">Check which DNS the router is configured with. If you did not set it and it is not your ISP\'s, change it and change the router password.</string>
+
+    <string name="rule_svc_telnet_title">Telnet is open</string>
+    <string name="rule_svc_telnet_what">This device accepts Telnet, a 1970s remote access protocol that sends passwords unencrypted.</string>
+    <string name="rule_svc_telnet_impact">It is the favourite entry point of botnets (like Mirai): they try default passwords and take over the device.</string>
+    <string name="rule_svc_telnet_fix">Disable Telnet in the device settings. If you need remote access, use SSH with a strong password or a key.</string>
+
+    <string name="rule_svc_ftp_title">FTP is open</string>
+    <string name="rule_svc_ftp_what">This device runs an FTP server, which sends usernames, passwords and files unencrypted.</string>
+    <string name="rule_svc_ftp_impact">Anyone on your network can capture the credentials; if anonymous access is allowed, anyone can read or upload files.</string>
+    <string name="rule_svc_ftp_fix">Disable FTP if you do not use it. If you need it, use SFTP or FTPS and make sure anonymous access is disabled.</string>
+
+    <string name="rule_svc_smbv1_title">File sharing with SMBv1</string>
+    <string name="rule_svc_smbv1_what">This computer accepts SMBv1, the old version of the Windows file sharing protocol.</string>
+    <string name="rule_svc_smbv1_impact">SMBv1 has serious flaws exploited by ransomware like WannaCry, which spreads by itself from machine to machine.</string>
+    <string name="rule_svc_smbv1_fix">Disable SMBv1 (Windows: \"Turn Windows features on or off\" → \"SMB 1.0 support\"; NAS/Samba: minimum protocol SMB2).</string>
+
+    <string name="rule_svc_smb_exposed_title">Shared folders reachable on the network</string>
+    <string name="rule_svc_smb_exposed_what">This computer shares files over SMB with the whole local network.</string>
+    <string name="rule_svc_smb_exposed_impact">Any device on your Wi-Fi (including an infected one or a guest) can try to access those folders.</string>
+    <string name="rule_svc_smb_exposed_fix">Share only what is needed, with a username and password. If you share nothing, turn file sharing off.</string>
+
+    <string name="rule_svc_rdp_title">Remote Desktop (RDP) is open</string>
+    <string name="rule_svc_rdp_what">This computer can be controlled remotely with Windows Remote Desktop.</string>
+    <string name="rule_svc_rdp_impact">It is a common target of password attacks; whoever gets in has full control of the computer.</string>
+    <string name="rule_svc_rdp_fix">Disable it if you do not use it. If you need it, require Network Level Authentication (NLA), strong passwords, and never expose it to the Internet.</string>
+
+    <string name="rule_svc_vnc_title">VNC remote control is open</string>
+    <string name="rule_svc_vnc_what">This computer accepts VNC connections to view and control its screen.</string>
+    <string name="rule_svc_vnc_impact">VNC passwords are often short and guessable, and the traffic is frequently unencrypted.</string>
+    <string name="rule_svc_vnc_fix">Disable VNC if unused, or protect it with a long password and use it only through a VPN or SSH tunnel.</string>
+
+    <string name="rule_svc_vnc_noauth_title">VNC with NO password</string>
+    <string name="rule_svc_vnc_noauth_what">This computer lets anyone view and control its screen over VNC without asking for a password.</string>
+    <string name="rule_svc_vnc_noauth_impact">Anyone on your network can take over the computer as if they were sitting in front of it.</string>
+    <string name="rule_svc_vnc_noauth_fix">Set a password on the VNC server right now, or disable it.</string>
+
+    <string name="rule_svc_db_exposed_title">Database reachable: %1$s</string>
+    <string name="rule_svc_db_exposed_what">A database (or cache service) is accepting connections from the network.</string>
+    <string name="rule_svc_db_exposed_impact">Databases hold valuable information; with a weak or missing password anyone can read, change or delete it.</string>
+    <string name="rule_svc_db_exposed_fix">Make it listen only on 127.0.0.1 if only that machine uses it, require a strong password and filter access with the firewall.</string>
+
+    <string name="rule_svc_redis_noauth_title">Redis without a password</string>
+    <string name="rule_svc_redis_noauth_what">This Redis instance answers anyone without authentication.</string>
+    <string name="rule_svc_redis_noauth_impact">All data can be read and deleted and, in many setups, code can be executed on the machine.</string>
+    <string name="rule_svc_redis_noauth_fix">Enable \"requirepass\" (or ACLs) with a strong password and limit \"bind\" to 127.0.0.1 or the network that needs it.</string>
+
+    <string name="rule_svc_mqtt_noauth_title">MQTT server without authentication</string>
+    <string name="rule_svc_mqtt_noauth_what">This MQTT broker (home automation) accepts anonymous connections.</string>
+    <string name="rule_svc_mqtt_noauth_impact">Anyone on your network can read your sensor data and send commands to your devices (lights, plugs, alarms).</string>
+    <string name="rule_svc_mqtt_noauth_fix">Disable anonymous access (\"allow_anonymous false\" in Mosquitto) and create users with passwords.</string>
+
+    <string name="rule_svc_rtsp_title">Camera video reachable (RTSP)</string>
+    <string name="rule_svc_rtsp_what">This device streams video over RTSP, usually a camera or recorder.</string>
+    <string name="rule_svc_rtsp_impact">If the camera uses the default password or none, anyone on your network could watch it.</string>
+    <string name="rule_svc_rtsp_fix">Change the camera\'s default password, update its firmware and do not open that port to the Internet.</string>
+
+    <string name="rule_svc_snmp_public_title">SNMP with the default \"public\" community</string>
+    <string name="rule_svc_snmp_public_what">This device answers SNMP with the factory default community \"public\".</string>
+    <string name="rule_svc_snmp_public_impact">Anyone can read detailed information about the device and the network; sometimes also change its configuration.</string>
+    <string name="rule_svc_snmp_public_fix">Disable SNMP if unused, or change the community to a secret one and use SNMPv3 with authentication.</string>
+
+    <string name="rule_svc_adb_title">Android debugging (ADB) over the network</string>
+    <string name="rule_svc_adb_what">This Android device (phone, TV, set-top box) has network ADB debugging enabled.</string>
+    <string name="rule_svc_adb_impact">If someone gets it accepted or the device does not protect it, they get full control: install apps, read data, spy.</string>
+    <string name="rule_svc_adb_fix">Turn off \"Network / wireless debugging\" in the device\'s Developer options.</string>
+
+    <string name="rule_svc_docker_api_title">Docker API open without protection</string>
+    <string name="rule_svc_docker_api_what">The Docker service accepts commands over the network without encryption or authentication.</string>
+    <string name="rule_svc_docker_api_impact">Anyone on your network can start containers with full access to the machine: it is like giving away the admin password.</string>
+    <string name="rule_svc_docker_api_fix">Keep Docker listening on the local socket only, or protect port 2376 with TLS and client certificates.</string>
+
+    <string name="rule_tls_legacy_title">Accepts obsolete encryption (%1$s)</string>
+    <string name="rule_tls_legacy_what">This service still accepts old TLS versions retired as insecure.</string>
+    <string name="rule_tls_legacy_impact">It makes attacks that downgrade or decrypt the connection easier.</string>
+    <string name="rule_tls_legacy_fix">Update the firmware or configuration to accept only TLS 1.2 and 1.3.</string>
+
+    <string name="rule_tls_cert_expired_title">Expired TLS certificate</string>
+    <string name="rule_tls_cert_expired_what">The certificate presented by this service has expired.</string>
+    <string name="rule_tls_cert_expired_impact">It trains you to click through browser security warnings, making a real attack easier to miss.</string>
+    <string name="rule_tls_cert_expired_fix">Renew the certificate (on routers, updating the firmware or regenerating it from the web page is usually enough).</string>
+
+    <string name="rule_tls_cert_weak_title">Weak TLS certificate (%1$s)</string>
+    <string name="rule_tls_cert_weak_what">The certificate uses a short key or an obsolete signature algorithm.</string>
+    <string name="rule_tls_cert_weak_impact">It weakens the connection\'s protection against impersonation.</string>
+    <string name="rule_tls_cert_weak_fix">Generate a new certificate with RSA 2048 bits or more (or ECDSA) and a SHA-256 signature.</string>
+
+    <string name="rule_vuln_kev_title">Actively exploited vulnerability in %1$s</string>
+    <string name="rule_vuln_kev_what">The software of this service (%1$s) has vulnerabilities that CISA confirms are being used in real attacks: %2$s.</string>
+    <string name="rule_vuln_kev_impact">This is not theoretical: attackers are exploiting them right now, often automatically.</string>
+    <string name="rule_vuln_kev_fix">Update this device\'s firmware or software as soon as possible. If there is no update, disconnect it or isolate it on another network.</string>
+
+    <string name="rule_vuln_cves_title">%1$s known vulnerability(ies) in %2$s</string>
+    <string name="rule_vuln_cves_what">The software version detected on this service has public vulnerabilities registered in the NVD database.</string>
+    <string name="rule_vuln_cves_impact">Depending on their severity, they could allow anything from crashing the service to taking over the device.</string>
+    <string name="rule_vuln_cves_fix">Look for manufacturer updates and install them. Tap each CVE in the device detail to read its NVD description.</string>
+
+    <string name="rule_inv_new_device_title">New device on your network: %1$s</string>
+    <string name="rule_inv_new_device_what">This device did not appear in previous scans of this network.</string>
+    <string name="rule_inv_new_device_impact">It may be a new device of yours or your family\'s, or someone who joined your Wi-Fi without permission.</string>
+    <string name="rule_inv_new_device_fix">If you recognise it, mark it as trusted in \"Devices\". If not, change the Wi-Fi password and check which devices reconnect.</string>
+    <string name="rule_upnp_port_exposed_title">UPnP opened %1$s to the Internet</string>
+    <string name="rule_upnp_port_exposed_what">The router has a port forwarding, opened automatically by UPnP, from Internet port %1$s to %2$s (%3$s). It is a service that should not be reachable from outside.</string>
+    <string name="rule_upnp_port_exposed_impact">Anyone on the Internet can try to connect to that device: remote access, file sharing, cameras or databases are frequent targets of automated attacks.</string>
+    <string name="rule_upnp_port_exposed_fix">Remove the forwarding in the router (UPnP or Port forwarding section), turn off UPnP if you do not need it and, if you need remote access, use a VPN instead.</string>
+    <string name="rule_upnp_mappings_title">UPnP port forwardings: %1$s</string>
+    <string name="rule_upnp_mappings_what">Devices on your network opened ports on the router to the Internet through UPnP (total: %1$s), without you configuring them: %2$s.</string>
+    <string name="rule_upnp_mappings_impact">Each forwarding makes a device reachable from the Internet. If one has a vulnerability, it can be attacked from outside. Permanent forwardings stay open even when they are no longer used.</string>
+    <string name="rule_upnp_mappings_fix">Review in the router which device and app opened each forwarding, remove the ones you do not recognise and turn off UPnP if you do not need it (consoles and video calls may need it).</string>
+    <string name="rule_iot_shelly_noauth_title">Shelly without a password (%1$s)</string>
+    <string name="rule_iot_shelly_noauth_what">This Shelly smart relay or plug has authentication turned off: its web page and its API accept commands from anyone.</string>
+    <string name="rule_iot_shelly_noauth_impact">Anyone on your network, or a malicious app on any device, can turn on or off what it controls (lights, heating, a garage door) and change its settings or firmware.</string>
+    <string name="rule_iot_shelly_noauth_fix">Open its web page, go to Settings → Authentication and set a user and a strong password. Keep the firmware up to date.</string>
+    <string name="rule_iot_esphome_plain_title">ESPHome device without API encryption</string>
+    <string name="rule_iot_esphome_plain_what">This ESPHome device (version %1$s) accepts connections to its native API without encryption.</string>
+    <string name="rule_iot_esphome_plain_impact">Anyone on your network can read its sensors and, if it has no API password, control it. The traffic with Home Assistant can also be read or altered.</string>
+    <string name="rule_iot_esphome_plain_fix">Add an encryption key to its configuration (api: encryption: key: …), install it again and update the key in Home Assistant.</string>
+    <string name="rule_cam_onvif_open_title">Camera answers ONVIF without a password (%1$s)</string>
+    <string name="rule_cam_onvif_open_what">The camera gives its model, firmware and serial number through ONVIF without asking for credentials.</string>
+    <string name="rule_cam_onvif_open_impact">It makes it easy to find the exact model and look for known vulnerabilities. On many cameras the same lack of authentication also exposes the video settings.</string>
+    <string name="rule_cam_onvif_open_fix">Turn on ONVIF authentication (sometimes called «ONVIF user» or «digest authentication») in the camera settings, or turn ONVIF off if you do not use it.</string>
+    <string name="rule_netbios_users_title">Device announces signed-in users</string>
+    <string name="rule_netbios_users_what">Through NetBIOS, this computer announces the names of the users signed in: %1$s.</string>
+    <string name="rule_netbios_users_impact">User names are half of the credentials: they help guess passwords and target phishing.</string>
+    <string name="rule_netbios_users_fix">Turn off NetBIOS over TCP/IP in the network adapter settings (Windows: Network adapter → IPv4 → Advanced → WINS), unless you need it for old devices.</string>
+    <string name="rule_cast_info_title">%1$s exposes the Wi-Fi name</string>
+    <string name="rule_cast_info_what">This Google Cast device (%1$s) answers to anyone on the network with its name, firmware and the Wi-Fi it is connected to (%2$s).</string>
+    <string name="rule_cast_info_impact">It is informational: it helps an intruder already on your network identify your devices. It is how Cast works and cannot be turned off.</string>
+    <string name="rule_cast_info_fix">Keep the device updated and, if it is used by guests, consider putting it on a separate network for devices.</string>
+    <string name="rule_prn_ipp_plain_title">Printer without encrypted printing (%1$s)</string>
+    <string name="rule_prn_ipp_plain_what">This printer (%1$s) only offers IPP without TLS: the documents you send to it travel in clear text over the network.</string>
+    <string name="rule_prn_ipp_plain_impact">Anyone who can capture traffic on your network can read what you print. It is a low risk on a home network you trust.</string>
+    <string name="rule_prn_ipp_plain_fix">In the printer\'s web page, enable IPPS or "secure printing" (IPP over TLS) and, if possible, disable plain IPP. Keep its firmware up to date.</string>
+    <string name="rule_dns_no_rebind_title">The router does not protect against DNS rebinding (%1$s)</string>
+    <string name="rule_dns_no_rebind_what">The router\'s DNS server returns private addresses (such as 10.0.0.1) for public internet names. WGnetAudit checked it with a public test name built for that purpose.</string>
+    <string name="rule_dns_no_rebind_impact">A malicious web page can use this trick to make your browser talk to devices on your own network (the router, cameras, printers) as if it were inside, and attack their admin pages.</string>
+    <string name="rule_dns_no_rebind_fix">Enable "DNS rebinding protection" in the router (in dnsmasq-based routers: stop-dns-rebind) or use a DNS resolver that filters private addresses. Change the default passwords of your devices\' admin pages.</string>
+    <string name="rule_dns_no_dnssec_title">The router does not validate DNSSEC (%1$s)</string>
+    <string name="rule_dns_no_dnssec_what">The router\'s DNS server resolved a domain whose DNSSEC signature is deliberately broken. It does not check the signatures that protect DNS answers.</string>
+    <string name="rule_dns_no_dnssec_impact">If someone manages to forge DNS answers (on the network or at your provider), your devices could be sent to fake websites without noticing. Many home routers do not validate; it is a low risk.</string>
+    <string name="rule_dns_no_dnssec_fix">Enable DNSSEC validation in the router if it has the option, or configure a validating resolver (for example your provider\'s, Quad9 or Cloudflare) as its upstream DNS.</string>
+    <string name="rule_nfs_export_world_title">NFS share open to any device (%1$s)</string>
+    <string name="rule_nfs_export_world_what">This device exports the NFS folders %1$s without restricting which computers can mount them.</string>
+    <string name="rule_nfs_export_world_impact">Any device on your network, including an infected one or a guest\'s, can mount these folders and read or change their files. NFS trusts the user IDs the client says it has.</string>
+    <string name="rule_nfs_export_world_fix">In the NAS or server settings, limit each NFS share to the IPs of the computers that need it, use read-only where possible and enable "root squash". Turn NFS off if you do not use it.</string>
+    <string name="rule_nfs_exports_title">%1$s NFS shares exported</string>
+    <string name="rule_nfs_exports_what">This device offers NFS shares limited to certain clients: %2$s.</string>
+    <string name="rule_nfs_exports_impact">Access is restricted by IP, which another device on the network could spoof. NFS also travels without encryption.</string>
+    <string name="rule_nfs_exports_fix">Check that each share is only offered to the computers that need it, read-only where possible and with "root squash". Turn NFS off if you do not use it.</string>
+    <string name="rule_wifi_isolation_title">Possible client isolation on the Wi-Fi</string>
+    <string name="rule_wifi_isolation_what">Only the router answered: no other device was found on this Wi-Fi by any method. The access point may be isolating clients (common in guest networks), or there may simply be no other devices switched on.</string>
+    <string name="rule_wifi_isolation_impact">It is informational. If the network isolates clients, devices cannot see each other: good for a guest network, but WGnetAudit can only audit the router from here.</string>
+    <string name="rule_wifi_isolation_fix">Nothing to do if it is a guest network. To audit the rest of the devices, connect the phone to the main network or disable client isolation ("AP isolation") temporarily in the router.</string>
+</resources>

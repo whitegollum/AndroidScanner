@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/wgnetaudit/wgnetaudit/docs/wgnetaudit-report.schema.json",
+  "title": "Informe de WGnetAudit",
+  "description": "Informe exportado por WGnetAudit (SPEC-001 §7.6, FR-REP-02). Licencia del esquema: GPL-3.0-or-later.",
+  "type": "object",
+  "required": ["schemaVersion", "generator", "generatedAtMillis", "anonymized", "scan"],
+  "properties": {
+    "schemaVersion": { "type": "string", "pattern": "^1\\.\\d+\\.\\d+$" },
+    "generator": { "type": "string" },
+    "generatedAtMillis": { "type": "integer" },
+    "anonymized": { "type": "boolean", "description": "Si es true, IPs, nombres, MAC, SSID/BSSID, evidencias y datos de certificados se han sustituido o eliminado." },
+    "scan": {
+      "type": "object",
+      "required": ["networkKey", "target", "startedAtMillis", "hosts"],
+      "properties": {
+        "schema": { "type": "integer" },
+        "networkKey": { "type": "string" },
+        "networkName": { "type": ["string", "null"] },
+        "target": { "type": "string" },
+        "gateway": { "type": ["string", "null"], "format": "ipv4" },
+        "startedAtMillis": { "type": "integer" },
+        "finishedAtMillis": { "type": ["integer", "null"] },
+        "score": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+        "grade": { "enum": ["A", "B", "C", "D", "E", "F", null] },
+        "identities": { "type": "object", "additionalProperties": { "type": "string" } },
+        "hosts": { "type": "array", "items": { "$ref": "#/$defs/host" } },
+        "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+        "wifi": { "type": ["object", "null"] }
+      }
+    }
+  },
+  "$defs": {
+    "host": {
+      "type": "object",
+      "required": ["ip"],
+      "properties": {
+        "ip": { "type": "string", "format": "ipv4" },
+        "methods": { "type": "array", "items": { "type": "string" } },
+        "rttMs": { "type": ["number", "null"] },
+        "names": { "type": "array" },
+        "mac": { "type": ["string", "null"] },
+        "deviceType": { "type": "string" },
+        "os": { "type": ["string", "null"] },
+        "isSelf": { "type": "boolean" },
+        "isGateway": { "type": "boolean" },
+        "ports": { "type": "array", "items": { "$ref": "#/$defs/port" } },
+        "portSummary": { "type": ["object", "null"] },
+        "checks": {
+          "type": ["object", "null"],
+          "description": "Comprobaciones automáticas de configuración (FR-INT-16): upnpMappings, shellyAuthDisabled, esphomeEncrypted, onvifOpenInfo, netbiosUsers, castSsid…"
+        }
+      }
+    },
+    "port": {
+      "type": "object",
+      "required": ["port", "protocol", "state"],
+      "properties": {
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "protocol": { "enum": ["TCP", "UDP"] },
+        "state": { "enum": ["OPEN", "CLOSED", "FILTERED", "OPEN_FILTERED", "UNREACHABLE"] },
+        "serviceHint": { "type": ["string", "null"] },
+        "detail": { "type": ["string", "null"] },
+        "fingerprint": { "type": ["object", "null"], "description": "Producto, versión, CPE, TLS y confianza (FR-FP-03)." },
+        "vulnerabilities": { "type": ["object", "null"], "description": "CVE de NVD con CVSS, KEV y EPSS (FR-VULN-01)." }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["key", "ruleId", "severity", "confidence"],
+      "properties": {
+        "key": { "type": "string" },
+        "ruleId": { "type": "string", "description": "Ver intel/rules/RuleEngine.kt (RuleIds)." },
+        "severity": { "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"] },
+        "confidence": { "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "hostIp": { "type": ["string", "null"] },
+        "port": { "type": ["integer", "null"] },
+        "args": { "type": "array", "items": { "type": "string" } },
+        "cves": { "type": "array", "items": { "type": "string" } },
+        "acceptedReason": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
